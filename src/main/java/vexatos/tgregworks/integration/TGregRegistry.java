@@ -12,6 +12,7 @@ import com.ruling_0.materiallib.api.Material;
 import com.ruling_0.materiallib.api.MaterialLibAPI;
 
 import cpw.mods.fml.common.registry.GameRegistry;
+import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.enums.materials.Materials;
 import gregtech.api.enums.materials.Shapes;
 import gregtech.api.material.GTMaterialFlag;
@@ -171,7 +172,7 @@ public class TGregRegistry {
 
     public void registerFluids() {
         for (Material m : toolMaterials) {
-            Fluid molten = MaterialUtils.moltenOf(m);
+            Fluid molten = MaterialLibAPI.getFluid(m, FluidShapes.fluidMolten);
             if (molten != null) {
                 TGregFluidType fluidType = new TGregFluidType(
                     m,

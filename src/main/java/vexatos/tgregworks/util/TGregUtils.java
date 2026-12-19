@@ -6,7 +6,9 @@ import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 
 import com.ruling_0.materiallib.api.Material;
+import com.ruling_0.materiallib.api.MaterialLibAPI;
 
+import gregtech.api.enums.materials.FluidShapes;
 import gregtech.api.material.MaterialUtils;
 import vexatos.tgregworks.TGregworks;
 import vexatos.tgregworks.reference.PartTypes;
@@ -62,7 +64,7 @@ public class TGregUtils {
     /// [MaterialUtils#molten]: its shape fallback answers for materials that
     /// [vexatos.tgregworks.integration.TGregRegistry#registerFluids] gives no tool-part fluid type.
     public static FluidStack getMolten(Material m, long amount) {
-        Fluid molten = MaterialUtils.moltenOf(m);
+        Fluid molten = MaterialLibAPI.getFluid(m, FluidShapes.fluidMolten);
         return molten == null ? null : new FluidStack(molten, (int) amount);
     }
 
