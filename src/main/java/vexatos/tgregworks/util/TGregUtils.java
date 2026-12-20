@@ -2,7 +2,6 @@ package vexatos.tgregworks.util;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 
 import com.ruling_0.materiallib.api.Material;
@@ -60,12 +59,9 @@ public class TGregUtils {
         return stack;
     }
 
-    /// The material's molten fluid at `amount`, or null when its molten slot is unset. Not
-    /// [MaterialUtils#molten]: its shape fallback answers for materials that
-    /// [vexatos.tgregworks.integration.TGregRegistry#registerFluids] gives no tool-part fluid type.
+    /// The material's molten fluid at `amount`, or null when the material has no molten fluid.
     public static FluidStack getMolten(Material m, long amount) {
-        Fluid molten = MaterialLibAPI.getFluid(m, FluidShapes.fluidMolten);
-        return molten == null ? null : new FluidStack(molten, (int) amount);
+        return MaterialLibAPI.findFluidStack(m, FluidShapes.fluidMolten, (int) amount);
     }
 
     /// The material named by `stack`'s NBT, or null when it carries no material tag or an unregistered name.

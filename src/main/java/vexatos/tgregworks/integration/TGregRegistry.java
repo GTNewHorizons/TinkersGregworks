@@ -172,7 +172,7 @@ public class TGregRegistry {
 
     public void registerFluids() {
         for (Material m : toolMaterials) {
-            Fluid molten = MaterialLibAPI.getFluid(m, FluidShapes.fluidMolten);
+            Fluid molten = MaterialLibAPI.findFluid(m, FluidShapes.fluidMolten);
             if (molten != null) {
                 TGregFluidType fluidType = new TGregFluidType(
                     m,
